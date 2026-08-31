@@ -2,10 +2,7 @@ import tkinter as tk
 from tkinter import messagebox
 import math
 
-
-# ============================================================
 # CONSTANTS
-# ============================================================
 
 STARTING_SEEDS = 7
 PITS_PER_PLAYER = 7
@@ -13,10 +10,7 @@ TOTAL_PITS = PITS_PER_PLAYER * 2
 
 ANIMATION_DELAY = 300
 
-
-# ============================================================
 # MAIN GAME CLASS
-# ============================================================
 
 class PallanguzhiGame:
 
@@ -27,11 +21,7 @@ class PallanguzhiGame:
         self.root.title("Pallanguzhi")
         self.root.geometry("1200x720")
         self.root.configure(bg="#f4ead7")
-
-
-        # ====================================================
         # GAME DATA
-        # ====================================================
 
         self.board = [
             STARTING_SEEDS
@@ -46,10 +36,7 @@ class PallanguzhiGame:
         # Player 1 starts
         self.current_player = 1
 
-
-        # ====================================================
         # ANIMATION DATA
-        # ====================================================
 
         self.animating = False
 
@@ -65,17 +52,10 @@ class PallanguzhiGame:
         # Draw board
         self.draw_board()
 
-
-    # ========================================================
     # CREATE USER INTERFACE
-    # ========================================================
 
     def create_ui(self):
-
-        # ----------------------------------------------------
         # TITLE
-        # ----------------------------------------------------
-
         title = tk.Label(
             self.root,
             text="PALLANGUZHI",
@@ -92,10 +72,7 @@ class PallanguzhiGame:
             pady=15
         )
 
-
-        # ====================================================
         # SCORE AREA
-        # ====================================================
 
         info_frame = tk.Frame(
             self.root,
@@ -104,10 +81,7 @@ class PallanguzhiGame:
 
         info_frame.pack()
 
-
-        # ----------------------------------------------------
         # PLAYER 1 SCORE
-        # ----------------------------------------------------
 
         self.player1_label = tk.Label(
             info_frame,
@@ -129,10 +103,7 @@ class PallanguzhiGame:
             padx=20
         )
 
-
-        # ----------------------------------------------------
         # TURN LABEL
-        # ----------------------------------------------------
 
         self.turn_label = tk.Label(
             info_frame,
@@ -157,10 +128,7 @@ class PallanguzhiGame:
             padx=20
         )
 
-
-        # ----------------------------------------------------
         # PLAYER 2 SCORE
-        # ----------------------------------------------------
 
         self.player2_label = tk.Label(
             info_frame,
@@ -182,10 +150,7 @@ class PallanguzhiGame:
             padx=20
         )
 
-
-        # ====================================================
         # GAME CANVAS
-        # ====================================================
 
         self.canvas = tk.Canvas(
             self.root,
@@ -206,10 +171,7 @@ class PallanguzhiGame:
             self.canvas_clicked
         )
 
-
-        # ====================================================
         # MESSAGE AREA
-        # ====================================================
 
         self.message_label = tk.Label(
             self.root,
@@ -229,10 +191,7 @@ class PallanguzhiGame:
             pady=5
         )
 
-
-        # ====================================================
         # BUTTONS
-        # ====================================================
 
         button_frame = tk.Frame(
             self.root,
@@ -243,10 +202,7 @@ class PallanguzhiGame:
             pady=10
         )
 
-
-        # ----------------------------------------------------
         # NEW GAME BUTTON
-        # ----------------------------------------------------
 
         tk.Button(
             button_frame,
@@ -263,11 +219,7 @@ class PallanguzhiGame:
             column=0,
             padx=10
         )
-
-
-        # ----------------------------------------------------
         # RULES BUTTON
-        # ----------------------------------------------------
 
         tk.Button(
             button_frame,
@@ -285,10 +237,7 @@ class PallanguzhiGame:
             padx=10
         )
 
-
-        # ----------------------------------------------------
         # EXIT BUTTON
-        # ----------------------------------------------------
 
         tk.Button(
             button_frame,
@@ -306,10 +255,7 @@ class PallanguzhiGame:
             padx=10
         )
 
-
-    # ========================================================
     # DRAW BOARD
-    # ========================================================
 
     def draw_board(self):
 
@@ -318,10 +264,7 @@ class PallanguzhiGame:
             "all"
         )
 
-
-        # ====================================================
         # WOODEN BOARD
-        # ====================================================
 
         self.canvas.create_rectangle(
             35,
@@ -333,10 +276,7 @@ class PallanguzhiGame:
             width=6
         )
 
-
-        # ----------------------------------------------------
         # MIDDLE DIVIDER
-        # ----------------------------------------------------
 
         self.canvas.create_line(
             55,
@@ -360,18 +300,14 @@ class PallanguzhiGame:
         # Space between pits
         gap = 145
 
-
-        # ====================================================
         # PLAYER 2
         # TOP ROW
-        # ====================================================
 
         for col in range(
             PITS_PER_PLAYER
         ):
 
             # Internal board indexes:
-            #
             # 13, 12, 11, 10, 9, 8, 7
             pit_index = (
                 TOTAL_PITS
@@ -407,7 +343,6 @@ class PallanguzhiGame:
 
 
             # Display Player 2 pit numbers
-            #
             # 7 6 5 4 3 2 1
             self.canvas.create_text(
                 x,
@@ -424,18 +359,14 @@ class PallanguzhiGame:
                 fill="#173d7a"
             )
 
-
-        # ====================================================
         # PLAYER 1
         # BOTTOM ROW
-        # ====================================================
 
         for col in range(
             PITS_PER_PLAYER
         ):
 
             # Internal indexes:
-            #
             # 0, 1, 2, 3, 4, 5, 6
             pit_index = col
 
@@ -467,7 +398,6 @@ class PallanguzhiGame:
 
 
             # Player 1 pit numbers
-            #
             # 1 2 3 4 5 6 7
             self.canvas.create_text(
                 x,
@@ -486,10 +416,7 @@ class PallanguzhiGame:
 
         self.update_labels()
 
-
-    # ========================================================
     # DRAW ONE PIT
-    # ========================================================
 
     def draw_pit(
         self,
@@ -500,10 +427,7 @@ class PallanguzhiGame:
 
         outline_colour = "#4b240f"
 
-
-        # ----------------------------------------------------
         # HIGHLIGHT PLAYER 1 PITS
-        # ----------------------------------------------------
 
         if (
             self.current_player == 1
@@ -515,10 +439,7 @@ class PallanguzhiGame:
 
             outline_colour = "#ffd43b"
 
-
-        # ----------------------------------------------------
         # HIGHLIGHT PLAYER 2 PITS
-        # ----------------------------------------------------
 
         elif (
             self.current_player == 2
@@ -530,10 +451,7 @@ class PallanguzhiGame:
 
             outline_colour = "#ffd43b"
 
-
-        # ----------------------------------------------------
         # DRAW PIT
-        # ----------------------------------------------------
 
         self.canvas.create_oval(
             x - 55,
@@ -573,10 +491,7 @@ class PallanguzhiGame:
             fill="white"
         )
 
-
-    # ========================================================
     # DRAW SEEDS
-    # ========================================================
 
     def draw_seeds(
         self,
@@ -648,10 +563,7 @@ class PallanguzhiGame:
                 width=1
             )
 
-
-    # ========================================================
     # HANDLE MOUSE CLICK
-    # ========================================================
 
     def canvas_clicked(
         self,
@@ -667,10 +579,7 @@ class PallanguzhiGame:
 
         selected_pit = None
 
-
-        # ----------------------------------------------------
         # FIND WHICH PIT WAS CLICKED
-        # ----------------------------------------------------
 
         for (
             pit,
@@ -706,10 +615,7 @@ class PallanguzhiGame:
 
             return
 
-
-        # ----------------------------------------------------
         # CHECK VALID MOVE
-        # ----------------------------------------------------
 
         if not self.valid_move(
             self.current_player,
@@ -731,11 +637,7 @@ class PallanguzhiGame:
         self.start_relay_animation(
             selected_pit
         )
-
-
-    # ========================================================
     # VALID MOVE
-    # ========================================================
 
     def valid_move(
         self,
@@ -743,12 +645,9 @@ class PallanguzhiGame:
         pit
     ):
 
-        # ----------------------------------------------------
         # PLAYER 1
-        #
         # Internal pits:
         # 0 - 6
-        # ----------------------------------------------------
 
         if player == 1:
 
@@ -765,13 +664,9 @@ class PallanguzhiGame:
                 ] > 0
             )
 
-
-        # ----------------------------------------------------
         # PLAYER 2
-        #
         # Internal pits:
         # 7 - 13
-        # ----------------------------------------------------
 
         return (
             pit in range(
@@ -785,11 +680,7 @@ class PallanguzhiGame:
                 pit
             ] > 0
         )
-
-
-    # ========================================================
     # START MOVE
-    # ========================================================
 
     def start_relay_animation(
         self,
@@ -799,10 +690,7 @@ class PallanguzhiGame:
         # Seeds now moving
         self.animating = True
 
-
-        # ----------------------------------------------------
         # PICK UP ALL SEEDS
-        # ----------------------------------------------------
 
         self.seeds_in_hand = (
             self.board[
@@ -844,10 +732,7 @@ class PallanguzhiGame:
             self.drop_next_seed
         )
 
-
-    # ========================================================
     # DROP ONE SEED
-    # ========================================================
 
     def drop_next_seed(self):
 
@@ -855,11 +740,7 @@ class PallanguzhiGame:
         if not self.animating:
 
             return
-
-
-        # ----------------------------------------------------
         # IF NO SEEDS LEFT
-        # ----------------------------------------------------
 
         if self.seeds_in_hand <= 0:
 
@@ -870,20 +751,14 @@ class PallanguzhiGame:
 
             return
 
-
-        # ----------------------------------------------------
         # MOVE TO NEXT PIT
-        # ----------------------------------------------------
 
         self.animation_current_pit = (
             self.animation_current_pit
             + 1
         ) % TOTAL_PITS
 
-
-        # ----------------------------------------------------
         # ADD ONE SEED
-        # ----------------------------------------------------
 
         self.board[
             self.animation_current_pit
@@ -911,10 +786,7 @@ class PallanguzhiGame:
             )
         )
 
-
-        # ----------------------------------------------------
         # CONTINUE SOWING
-        # ----------------------------------------------------
 
         if self.seeds_in_hand > 0:
 
@@ -932,10 +804,7 @@ class PallanguzhiGame:
                 self.check_relay
             )
 
-
-    # ========================================================
     # CHECK RELAY OR CAPTURE
-    # ========================================================
 
     def check_relay(self):
 
@@ -943,20 +812,14 @@ class PallanguzhiGame:
 
             return
 
-
-        # ----------------------------------------------------
         # NEXT PIT AFTER LAST SEED
-        # ----------------------------------------------------
 
         next_pit = (
             self.animation_current_pit
             + 1
         ) % TOTAL_PITS
 
-
-        # ====================================================
         # NEXT PIT HAS SEEDS
-        # ====================================================
 
         if self.board[
             next_pit
@@ -1002,11 +865,7 @@ class PallanguzhiGame:
                 self.drop_next_seed
             )
 
-
-        # ====================================================
         # NEXT PIT IS EMPTY
-        # ====================================================
-
         else:
 
 
@@ -1032,9 +891,7 @@ class PallanguzhiGame:
             ] = 0
 
 
-            # ------------------------------------------------
             # ADD CAPTURED SEEDS TO SCORE
-            # ------------------------------------------------
 
             if self.current_player == 1:
 
@@ -1049,10 +906,7 @@ class PallanguzhiGame:
                     captured
                 )
 
-
-            # ------------------------------------------------
             # DISPLAY RESULT OF TURN
-            # ------------------------------------------------
 
             if captured > 0:
 
@@ -1087,9 +941,7 @@ class PallanguzhiGame:
             )
 
 
-    # ========================================================
     # FINISH TURN
-    # ========================================================
 
     def finish_turn(self):
 
@@ -1099,9 +951,7 @@ class PallanguzhiGame:
         self.seeds_in_hand = 0
 
 
-        # ----------------------------------------------------
         # CHECK IF ROUND HAS FINISHED
-        # ----------------------------------------------------
 
         if self.round_finished():
 
@@ -1109,10 +959,7 @@ class PallanguzhiGame:
 
             return
 
-
-        # ----------------------------------------------------
         # CHANGE PLAYER
-        # ----------------------------------------------------
 
         if self.current_player == 1:
 
@@ -1135,18 +982,11 @@ class PallanguzhiGame:
 
         self.draw_board()
 
-
-    # ========================================================
     # CHECK ROUND FINISHED
-    # ========================================================
 
     def round_finished(self):
-
-        # ----------------------------------------------------
         # PLAYER 1 PITS
-        #
         # Indexes 0 to 6
-        # ----------------------------------------------------
 
         player1_empty = (
 
@@ -1159,12 +999,8 @@ class PallanguzhiGame:
             == 0
         )
 
-
-        # ----------------------------------------------------
         # PLAYER 2 PITS
-        #
         # Indexes 7 to 13
-        # ----------------------------------------------------
 
         player2_empty = (
 
@@ -1186,15 +1022,15 @@ class PallanguzhiGame:
         )
 
 
-    # ========================================================
+   
     # FINISH GAME
-    # ========================================================
+   
 
     def finish_game(self):
 
-        # ----------------------------------------------------
+        
         # COLLECT PLAYER 1 REMAINING SEEDS
-        # ----------------------------------------------------
+        
 
         self.player1_score += sum(
             self.board[
@@ -1203,9 +1039,8 @@ class PallanguzhiGame:
         )
 
 
-        # ----------------------------------------------------
         # COLLECT PLAYER 2 REMAINING SEEDS
-        # ----------------------------------------------------
+        
 
         self.player2_score += sum(
             self.board[
@@ -1229,9 +1064,9 @@ class PallanguzhiGame:
         self.draw_board()
 
 
-        # ----------------------------------------------------
+        
         # DETERMINE WINNER
-        # ----------------------------------------------------
+        
 
         if (
             self.player1_score
@@ -1262,9 +1097,9 @@ class PallanguzhiGame:
             )
 
 
-        # ----------------------------------------------------
+       
         # SHOW RESULT
-        # ----------------------------------------------------
+      
 
         messagebox.showinfo(
             "Game Over",
